@@ -1,0 +1,11 @@
+{
+  "name": "إدارة الموظفين",
+  "short_name": "الموظفون",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6f9",
+  "theme_color": "#123b5d",
+  "icons": []
+}
