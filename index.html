@@ -72,7 +72,15 @@ const $ = id => document.getElementById(id);
 let currentProfile = null, employees = [], channel = null, deferredInstall = null;
 
 function message(id, text, kind="") { $(id).textContent=text; $(id).className="status "+kind; }
-function escapeHtml(v){return String(v ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function escapeHtml(v) {
+  return String(v ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
+ }
 function resetForm(){ $("employeeForm").reset(); $("employeeId").value=""; $("formTitle").textContent="إضافة موظف"; $("saveBtn").textContent="حفظ الموظف"; message("formMsg",""); }
 function showApp(profile){
  currentProfile=profile; $("loginCard").classList.add("hidden"); $("appArea").classList.remove("hidden");
@@ -90,12 +98,31 @@ async function loadEmployees(){
  if(error){message("syncStatus","تعذر تحميل الموظفين: "+error.message,"error");return;}
  employees=data||[]; renderEmployees(); message("syncStatus","متصل — آخر تحديث "+new Date().toLocaleTimeString("ar"),"success");
 }
-function renderEmployees(){
- const q=$("search").value.trim().toLowerCase();
- const rows=employees.filter(e=>[e.name,e.development,e.section].some(x=>String(x||"").toLowerCase().includes(q)));
- $("employeesBody").innerHTML=rows.length?rows.map(e=>`<tr><td>${escapeHtml(e.name)}</td><td>${escapeHtml(e.development)}</td><td>${escapeHtml(e.section)}</td><td class="actions"><button class="secondary" data-edit="${escapeHtml(e.id)}">تعديل</button></td></tr>`).join(""):`<tr><td colspan="4">لا توجد نتائج</td></tr>`;
- $("employeesBody").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>editEmployee(b.dataset.edit)));
-}
+function renderEmployees() {
+  const q = $("search").value.trim().toLowerCase();
+
+  const rows = employees.filter(e =>
+    [e.name, e.development, e.section]
+      .some(x => String(x || "").toLowerCase().includes(q))
+  );
+
+  $("employeesBody").innerHTML = rows.length
+    ? rows.map(e => `
+      <tr>
+        <td>${escapeHtml(e.name)}</td>
+        <td>${escapeHtml(e.development)}</td>
+        <td>${escapeHtml(e.section)}</td>
+        <td class="actions">
+          <button class="secondary" data-edit="${escapeHtml(e.id)}">تعديل</button>
+        </td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="4">لا توجد نتائج</td></tr>';
+
+  $("employeesBody").querySelectorAll("[data-edit]").forEach(b =>
+    b.addEventListener("click", () => editEmployee(b.dataset.edit))
+  );
+ }
 function editEmployee(id){
  const e=employees.find(x=>String(x.id)===String(id)); if(!e)return;
  $("employeeId").value=e.id;$("name").value=e.name||"";$("development").value=e.development||"";$("section").value=e.section||"";
