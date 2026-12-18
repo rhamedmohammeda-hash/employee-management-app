@@ -11,161 +11,52 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>نظام التحضير</title>
 <style>
-:root{font-family:Tahoma,Arial,sans-serif;color:#172b3a;background:#f3f6f9}
-*{box-sizing:border-box}body{margin:0}header{background:#123b5d;color:#fff;padding:18px 16px}
-header h1{font-size:21px;margin:0 0 5px}header p{margin:0;font-size:13px;opacity:.85}
-main{max-width:900px;margin:18px auto;padding:0 12px}.card{background:white;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #15334a12}
-h2{font-size:18px;margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap}
-input,button{font:inherit}input{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:9px;margin:5px 0 12px;background:#fff}
-label{font-size:14px;font-weight:bold}button{border:0;border-radius:9px;padding:11px 16px;background:#1769aa;color:white;cursor:pointer}
-button.secondary{background:#e8eef4;color:#17364f}button.danger{background:#a93232}
-button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
-.status{font-size:13px;color:#506578;margin-top:8px}.error{color:#a32121}.success{color:#167044}
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.search{max-width:320px;margin:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:560px}
-th,td{padding:11px 9px;border-bottom:1px solid #e6edf2;text-align:right;font-size:14px}
-th{background:#f5f8fa}.actions{white-space:nowrap}.actions button{padding:7px 10px;font-size:12px}
-.badge{display:inline-block;background:#e7f3ed;color:#17633d;padding:5px 9px;border-radius:20px;font-size:12px}
-footer{text-align:center;color:#738391;font-size:12px;padding:12px}
-@media(max-width:520px){main{margin:12px auto}.card{padding:13px}header{padding:16px 13px}}
+:root{font-family:Tahoma,Arial,sans-serif;color:#172b3a;background:#f3f6f9}*{box-sizing:border-box}body{margin:0}header{background:#123b5d;color:#fff;padding:18px 16px}header h1{font-size:21px;margin:0 0 5px}header p{margin:0;font-size:13px;opacity:.85}main{max-width:1100px;margin:18px auto;padding:0 12px}.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 3px 14px #15334a12}h2{font-size:18px;margin:0 0 14px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}input,select,button{font:inherit}input,select{width:100%;padding:12px;border:1px solid #cbd5df;border-radius:9px;margin:5px 0 12px;background:#fff;color:#172b3a}label{font-size:14px;font-weight:bold}button{border:0;border-radius:9px;padding:11px 16px;background:#1769aa;color:#fff;cursor:pointer}button.secondary{background:#e8eef4;color:#17364f}button.danger{background:#a93232}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.status{font-size:13px;color:#506578;margin-top:8px;line-height:1.7}.error{color:#a32121}.success{color:#167044}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}.search{max-width:340px;margin:0}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:780px}th,td{padding:10px 8px;border-bottom:1px solid #e6edf2;text-align:right;font-size:13px;vertical-align:top}th{background:#f5f8fa;white-space:nowrap}.actions{white-space:nowrap}.actions button{padding:7px 10px;font-size:12px}.badge{display:inline-block;background:#e7f3ed;color:#17633d;padding:5px 9px;border-radius:20px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.field-full{grid-column:1/-1}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:#123b5d;color:white}.hint{font-size:12px;color:#65798a;margin:-6px 0 12px}.stat{background:#f5f8fa;border-radius:10px;padding:12px;min-width:130px;flex:1}.stat b{display:block;font-size:21px;color:#123b5d;margin-bottom:4px}.stat span{font-size:12px;color:#617587}footer{text-align:center;color:#738391;font-size:12px;padding:12px}@media(max-width:600px){main{margin:12px auto}.card{padding:13px}header{padding:16px 13px}.grid{grid-template-columns:1fr}.field-full{grid-column:auto}.toolbar .search{max-width:none}}
 </style>
 </head>
 <body>
-<header><h1>نظام التحضير</h1><p>نسخة تجريبية متصلة بقاعدة البيانات السحابية</p></header>
+<header><h1>نظام التحضير</h1><p>إدارة الموظفين والتحضير والمتابعة</p></header>
 <main>
-<section id="loginCard" class="card">
-<h2>تسجيل الدخول</h2>
-<label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="أدخل بريدك الإلكتروني">
-<label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور">
-<button id="loginBtn">دخول</button><div id="loginMsg" class="status"></div>
-</section>
+<section id="loginCard" class="card"><h2>تسجيل الدخول</h2><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" placeholder="أدخل بريدك الإلكتروني"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" placeholder="أدخل كلمة المرور"><button id="loginBtn">دخول</button><div id="loginMsg" class="status"></div></section>
 <section id="appArea" class="hidden">
-<div class="card">
-<div class="toolbar"><div><span id="welcome">مرحباً</span> <span id="roleBadge" class="badge"></span><div id="syncStatus" class="status">جارٍ الاتصال...</div></div>
-<div class="row"><button class="secondary" id="refreshBtn">تحديث البيانات</button><button class="secondary" id="installBtn" hidden>تثبيت التطبيق</button><button class="danger" id="logoutBtn">خروج</button></div></div>
-</div>
-<div class="card">
-<h2 id="formTitle">إضافة موظف</h2>
-<form id="employeeForm">
-<input type="hidden" id="employeeId">
-<label for="name">اسم الموظف</label><input id="name" required maxlength="200" placeholder="اسم الموظف">
-<label for="development">الإدارة</label><input id="development" maxlength="200" placeholder="اسم الإدارة">
-<label for="section">القسم</label><input id="section" maxlength="200" placeholder="اسم القسم">
-<div class="row"><button type="submit" id="saveBtn">حفظ الموظف</button><button type="button" class="secondary" id="cancelEditBtn">إلغاء</button></div>
-<div id="formMsg" class="status"></div>
-</form>
-</div>
-<div class="card">
-<div class="toolbar"><h2>سجل الموظفين</h2><input class="search" id="search" placeholder="بحث بالاسم أو الإدارة أو القسم"></div>
-<div class="tablewrap"><table><thead><tr><th>الاسم</th><th>الإدارة</th><th>القسم</th><th>الإجراء</th></tr></thead><tbody id="employeesBody"><tr><td colspan="4">لم تُحمّل البيانات بعد</td></tr></tbody></table></div>
-<div id="listMsg" class="status"></div>
-</div>
-</section>
-</main>
-<footer>نسخة أولية للتجربة — لا تشارك كلمة المرور مع أحد</footer>
+ <div class="card"><div class="toolbar"><div><strong id="welcome">مرحباً</strong> <span id="roleBadge" class="badge"></span><div id="scopeInfo" class="status"></div><div id="syncStatus" class="status">جارٍ الاتصال...</div></div><div class="row"><button class="secondary" id="refreshBtn">تحديث البيانات</button><button class="secondary" id="installBtn" hidden>تثبيت التطبيق</button><button class="danger" id="logoutBtn">خروج</button></div></div></div>
+ <div class="tabs"><button class="active" data-tab="employeesPanel">الموظفون</button><button data-tab="orgPanel" id="orgTab">الإدارات والأقسام</button></div>
+ <section id="employeesPanel">
+  <div class="card"><div class="toolbar"><h2>سجل الموظفين</h2><input class="search" id="search" placeholder="بحث بالكود أو الاسم أو الإدارة أو القسم"></div><div class="row" id="summary"><div class="stat"><b id="totalCount">0</b><span>إجمالي النتائج</span></div><div class="stat"><b id="activeCount">0</b><span>موظفون نشطون</span></div></div><div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>الكود</th><th>اسم الموظف</th><th>الإدارة</th><th>القسم</th><th>الحالة السابقة</th><th>الملاحظة السابقة</th><th>الإجراء</th></tr></thead><tbody id="employeesBody"><tr><td colspan="7">لم تُحمّل البيانات بعد</td></tr></tbody></table></div><div id="listMsg" class="status"></div></div>
+  <div class="card" id="previousCard"><h2>تعديل الحالة والملاحظة السابقة</h2><div class="hint">هذه بيانات الموظف السابقة، وليست ملاحظات الحضور اليومية.</div><form id="previousForm"><input type="hidden" id="previousEmployeeId"><div class="grid"><div><label for="previousStatus">الحالة السابقة</label><input id="previousStatus" maxlength="100" placeholder="مثال: م أو غ أو ر"></div><div><label for="previousNote">الملاحظة السابقة</label><input id="previousNote" maxlength="1000" placeholder="الملاحظة المسجلة سابقاً"></div></div><button id="previousSaveBtn" type="submit">حفظ الحالة والملاحظة</button><button type="button" class="secondary" id="previousCancelBtn">إلغاء</button><div id="previousMsg" class="status"></div></form></div>
+ </section>
+ <section id="orgPanel" class="hidden"><div class="card"><h2>الإدارات</h2><div id="departmentAdmin" class="hidden"><form id="departmentForm" class="row"><div style="flex:1;min-width:190px"><label for="departmentName">اسم الإدارة الجديدة</label><input id="departmentName" required maxlength="200"></div><button type="submit">إضافة الإدارة</button></form><div id="departmentMsg" class="status"></div></div><div id="departmentsList" class="status">جارٍ تحميل الإدارات...</div></div><div class="card"><h2>الأقسام</h2><div id="sectionAdmin" class="hidden"><form id="sectionForm" class="grid"><div><label for="sectionDepartment">الإدارة</label><select id="sectionDepartment" required></select></div><div><label for="sectionName">اسم القسم الجديد</label><input id="sectionName" required maxlength="200"></div><div class="field-full"><button type="submit">إضافة القسم</button></div></form><div id="sectionMsg" class="status"></div></div><div id="sectionsList" class="status">جارٍ تحميل الأقسام...</div></div></section>
+</section></main>
+<footer>نظام التحضير — بوابة إدارة الموظفين</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://hiidlmykgvcqbslygjjr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_UsoaaEysT-u6L6lfKgNYBA_jhkS6wiW";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
-let currentProfile = null, employees = [], channel = null, deferredInstall = null;
-
-function message(id, text, kind="") { $(id).textContent=text; $(id).className="status "+kind; }
-function escapeHtml(v) {
-  return String(v ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[c]));
- }
-function resetForm(){ $("employeeForm").reset(); $("employeeId").value=""; $("formTitle").textContent="إضافة موظف"; $("saveBtn").textContent="حفظ الموظف"; message("formMsg",""); }
-function showApp(profile){
- currentProfile=profile; $("loginCard").classList.add("hidden"); $("appArea").classList.remove("hidden");
- $("welcome").textContent=profile.full_name || "مرحباً"; $("roleBadge").textContent=profile.role==="admin"?"المسؤول الرئيسي":"مشرف قسم";
-}
-async function loadProfile(user){
- const {data,error}=await db.from("profiles").select("id,full_name,role,development,section").eq("id",user.id).single();
- if(error) throw new Error("تعذر قراءة ملف المستخدم: "+error.message);
- if(!["admin","supervisor"].includes(data.role)) throw new Error("هذا الحساب غير مخوّل لاستخدام نسخة الإدارة حالياً.");
- return data;
-}
-async function loadEmployees(){
- message("syncStatus","جارٍ تحديث البيانات...");
- const {data,error}=await db.from("employees").select("id,created_at,name,development,section").order("id",{ascending:false});
- if(error){message("syncStatus","تعذر تحميل الموظفين: "+error.message,"error");return;}
- employees=data||[]; renderEmployees(); message("syncStatus","متصل — آخر تحديث "+new Date().toLocaleTimeString("ar"),"success");
-}
-function renderEmployees() {
-  const q = $("search").value.trim().toLowerCase();
-
-  const rows = employees.filter(e =>
-    [e.name, e.development, e.section]
-      .some(x => String(x || "").toLowerCase().includes(q))
-  );
-
-  $("employeesBody").innerHTML = rows.length
-    ? rows.map(e => `
-      <tr>
-        <td>${escapeHtml(e.name)}</td>
-        <td>${escapeHtml(e.development)}</td>
-        <td>${escapeHtml(e.section)}</td>
-        <td class="actions">
-          <button class="secondary" data-edit="${escapeHtml(e.id)}">تعديل</button>
-        </td>
-      </tr>
-    `).join("")
-    : '<tr><td colspan="4">لا توجد نتائج</td></tr>';
-
-  $("employeesBody").querySelectorAll("[data-edit]").forEach(b =>
-    b.addEventListener("click", () => editEmployee(b.dataset.edit))
-  );
- }
-function editEmployee(id){
- const e=employees.find(x=>String(x.id)===String(id)); if(!e)return;
- $("employeeId").value=e.id;$("name").value=e.name||"";$("development").value=e.development||"";$("section").value=e.section||"";
- $("formTitle").textContent="تعديل بيانات الموظف";$("saveBtn").textContent="حفظ التعديلات";message("formMsg","يمكنك تعديل البيانات الآن.");
- window.scrollTo({top:0,behavior:"smooth"});
-}
-$("employeeForm").addEventListener("submit",async ev=>{
- ev.preventDefault(); const id=$("employeeId").value;
- const payload={name:$("name").value.trim(),development:$("development").value.trim()||null,section:$("section").value.trim()||null};
- if(!payload.name){message("formMsg","اكتب اسم الموظف.","error");return;}
- $("saveBtn").disabled=true; message("formMsg","جارٍ الحفظ...");
- const result=id?await db.from("employees").update(payload).eq("id",id):await db.from("employees").insert(payload);
- $("saveBtn").disabled=false;
- if(result.error){message("formMsg","لم يتم الحفظ: "+result.error.message,"error");return;}
- resetForm(); message("formMsg","تم الحفظ بنجاح.","success"); await loadEmployees();
-});
-$("cancelEditBtn").addEventListener("click",resetForm);
-$("search").addEventListener("input",renderEmployees);
-$("refreshBtn").addEventListener("click",loadEmployees);
-$("loginBtn").addEventListener("click",async()=>{
- const email=$("email").value.trim(),password=$("password").value;
- if(!email||!password){message("loginMsg","أدخل البريد الإلكتروني وكلمة المرور.","error");return;}
- $("loginBtn").disabled=true;message("loginMsg","جارٍ تسجيل الدخول...");
- const {data,error}=await db.auth.signInWithPassword({email,password});
- $("loginBtn").disabled=false;
- if(error){message("loginMsg","تعذر الدخول: "+error.message,"error");return;}
- try{const p=await loadProfile(data.user);showApp(p);await loadEmployees();startSync();}
- catch(e){await db.auth.signOut();message("loginMsg",e.message,"error");}
-});
-$("logoutBtn").addEventListener("click",async()=>{if(channel)await db.removeChannel(channel);channel=null;await db.auth.signOut();currentProfile=null;$("appArea").classList.add("hidden");$("loginCard").classList.remove("hidden");$("password").value="";message("loginMsg","تم تسجيل الخروج.","success");});
-function startSync(){
- if(channel)db.removeChannel(channel);
- channel=db.channel("employees-live").on("postgres_changes",{event:"*",schema:"public",table:"employees"},()=>loadEmployees()).subscribe();
- // تحديث احتياطي دوري حتى لو لم تكن خدمة التحديث الفوري مفعّلة
- if(window.syncTimer)clearInterval(window.syncTimer);
- window.syncTimer=setInterval(()=>{if(document.visibilityState==="visible"&&currentProfile)loadEmployees();},15000);
-}
-db.auth.getSession().then(async({data})=>{
- if(data.session){try{const p=await loadProfile(data.session.user);showApp(p);await loadEmployees();startSync();}catch(e){await db.auth.signOut();message("loginMsg",e.message,"error");}}
-});
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").hidden=false;});
-$("installBtn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").hidden=true;});
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+let currentProfile=null, employees=[], departments=[], sections=[], channel=null, deferredInstall=null, scopes=[];
+const roleNames={admin:"مسؤول النظام",supervisor:"مشرف",monitor:"مراقب الدوام",user:"مستخدم"};
+function message(id,text,kind=""){const el=$(id);if(el){el.textContent=text;el.className="status "+kind;}}
+function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function isAdmin(){return currentProfile?.role==="admin";}
+function showApp(profile){currentProfile=profile;$("loginCard").classList.add("hidden");$("appArea").classList.remove("hidden");$("welcome").textContent=profile.full_name||"مرحباً";$ ("roleBadge").textContent=roleNames[profile.role]||profile.role;$ ("orgTab").classList.toggle("hidden",!isAdmin());$("departmentAdmin").classList.toggle("hidden",!isAdmin());$("sectionAdmin").classList.toggle("hidden",!isAdmin());$("previousCard").classList.toggle("hidden",!(["admin","monitor"].includes(profile.role)));}
+async function loadProfile(user){const {data,error}=await db.from("profiles").select("id,full_name,role,is_active,development,section").eq("id",user.id).single();if(error)throw new Error("تعذر قراءة ملف المستخدم: "+error.message);if(data.is_active===false)throw new Error("هذا الحساب موقوف. راجع مسؤول النظام.");if(!["admin","supervisor","monitor","user"].includes(data.role))throw new Error("دور الحساب غير معروف.");if(data.role==="user")throw new Error("دور المستخدم العادي غير مفعّل في هذه المرحلة.");const s=await db.from("profile_scopes").select("department_id,section_id,is_active").eq("profile_id",user.id).eq("is_active",true);if(s.error&&data.role!=="admin")throw new Error("تعذر قراءة نطاق الصلاحيات: "+s.error.message);scopes=s.data||[];return data;}
+async function loadOrg(){const [d,s]=await Promise.all([db.from("departments").select("id,name,is_active").order("name"),db.from("sections").select("id,department_id,name,is_active").order("name")]);if(d.error)message("syncStatus","تعذر تحميل الإدارات: "+d.error.message,"error");else departments=d.data||[];if(s.error)message("syncStatus","تعذر تحميل الأقسام: "+s.error.message,"error");else sections=s.data||[];renderOrg();}
+function renderOrg(){if(currentProfile){$("scopeInfo").textContent=isAdmin()?"الصلاحية: جميع الإدارات والأقسام":"نطاق العمل: "+(scopes.length?scopes.map(x=>{const d=departments.find(y=>y.id===x.department_id);const sec=sections.find(y=>y.id===x.section_id);return (d?.name||"إدارة")+(x.section_id!==null?" / "+(sec?.name||"قسم"):" (كامل الإدارة)");}).join("، "):"لم يُحدد نطاق للحساب بعد");}const activeD=departments.filter(x=>x.is_active);$("departmentsList").innerHTML=activeD.length?'<ul>'+activeD.map(x=>'<li>'+escapeHtml(x.name)+'</li>').join("")+'</ul>':'لا توجد إدارات مفعّلة.';const activeS=sections.filter(x=>x.is_active);$("sectionsList").innerHTML=activeS.length?'<ul>'+activeS.map(x=>{const d=departments.find(y=>y.id===x.department_id);return '<li>'+escapeHtml(d?.name||"إدارة غير معروفة")+' — '+escapeHtml(x.name)+'</li>';}).join("")+'</ul>':'لا توجد أقسام مفعّلة.';$("sectionDepartment").innerHTML=activeD.map(x=>'<option value="'+x.id+'">'+escapeHtml(x.name)+'</option>').join("");}
+async function loadEmployees(){message("syncStatus","جارٍ تحديث البيانات...");const {data,error}=await db.from("employees").select("id,created_at,name,employee_code,department_id,section_id,development,section,is_active,previous_status,previous_note").order("id",{ascending:false});if(error){message("syncStatus","تعذر تحميل الموظفين: "+error.message,"error");return;}employees=data||[];renderEmployees();message("syncStatus","متصل — آخر تحديث "+new Date().toLocaleTimeString("ar"),"success");}
+function renderEmployees(){const q=$("search").value.trim().toLowerCase();const rows=employees.filter(e=>[e.employee_code,e.name,e.development,e.section,e.previous_status,e.previous_note].some(x=>String(x||"").toLowerCase().includes(q)));$("totalCount").textContent=rows.length;$("activeCount").textContent=rows.filter(x=>x.is_active).length;$("employeesBody").innerHTML=rows.length?rows.map(e=>'<tr><td>'+escapeHtml(e.employee_code||"—")+'</td><td>'+escapeHtml(e.name||"—")+(e.is_active?'':' <span class="badge">مؤرشف</span>')+'</td><td>'+escapeHtml(e.development||"—")+'</td><td>'+escapeHtml(e.section||"—")+'</td><td>'+escapeHtml(e.previous_status||"—")+'</td><td>'+escapeHtml(e.previous_note||"—")+'</td><td class="actions"><button class="secondary" data-prev="'+e.id+'">الحالة والملاحظة</button></td></tr>').join(""):'<tr><td colspan="7">لا توجد نتائج</td></tr>';$("employeesBody").querySelectorAll("[data-prev]").forEach(b=>b.addEventListener("click",()=>editPrevious(b.dataset.prev)));}
+function editPrevious(id){const e=employees.find(x=>String(x.id)===String(id));if(!e)return;$("previousEmployeeId").value=e.id;$("previousStatus").value=e.previous_status||"";$("previousNote").value=e.previous_note||"";message("previousMsg","تعديل بيانات الموظف: "+(e.name||""));window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});}
+$("previousForm").addEventListener("submit",async ev=>{ev.preventDefault();const id=Number($("previousEmployeeId").value);if(!id){message("previousMsg","اختر موظفاً من السجل أولاً.","error");return;}$("previousSaveBtn").disabled=true;message("previousMsg","جارٍ الحفظ...");let result;if(isAdmin()){result=await db.from("employees").update({previous_status:$ ("previousStatus").value.trim()||null,previous_note:$ ("previousNote").value.trim()||null}).eq("id",id);}else{result=await db.rpc("update_employee_previous_data",{p_employee_id:id,p_previous_status:$ ("previousStatus").value.trim()||null,p_previous_note:$ ("previousNote").value.trim()||null});}$("previousSaveBtn").disabled=false;if(result.error){message("previousMsg","تعذر الحفظ: "+result.error.message,"error");return;}message("previousMsg","تم حفظ الحالة والملاحظة.","success");await loadEmployees();});
+$("previousCancelBtn").addEventListener("click",()=>{$("previousForm").reset();$("previousEmployeeId").value="";message("previousMsg","");});
+$("departmentForm").addEventListener("submit",async ev=>{ev.preventDefault();if(!isAdmin())return;const name=$("departmentName").value.trim();if(!name)return;const {error}=await db.from("departments").insert({name});if(error){message("departmentMsg","تعذرت الإضافة: "+error.message,"error");return;}$("departmentForm").reset();message("departmentMsg","تمت إضافة الإدارة.","success");await loadOrg();});
+$("sectionForm").addEventListener("submit",async ev=>{ev.preventDefault();if(!isAdmin())return;const department_id=Number($("sectionDepartment").value),name=$("sectionName").value.trim();if(!department_id||!name)return;const {error}=await db.from("sections").insert({department_id,name});if(error){message("sectionMsg","تعذرت الإضافة: "+error.message,"error");return;}$("sectionForm").reset();message("sectionMsg","تمت إضافة القسم.","success");await loadOrg();});
+$("search").addEventListener("input",renderEmployees);$("refreshBtn").addEventListener("click",async()=>{await loadOrg();await loadEmployees();});
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));["employeesPanel","orgPanel"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));}));
+$("loginBtn").addEventListener("click",async()=>{const email=$("email").value.trim(),password=$("password").value;if(!email||!password){message("loginMsg","أدخل البريد الإلكتروني وكلمة المرور.","error");return;}$("loginBtn").disabled=true;message("loginMsg","جارٍ تسجيل الدخول...");const {data,error}=await db.auth.signInWithPassword({email,password});$("loginBtn").disabled=false;if(error){message("loginMsg","تعذر الدخول: "+error.message,"error");return;}try{const p=await loadProfile(data.user);showApp(p);await loadOrg();await loadEmployees();startSync();}catch(e){await db.auth.signOut();message("loginMsg",e.message,"error");}});
+$("logoutBtn").addEventListener("click",async()=>{if(channel)await db.removeChannel(channel);channel=null;if(window.syncTimer)clearInterval(window.syncTimer);await db.auth.signOut();currentProfile=null;scopes=[];$("appArea").classList.add("hidden");$("loginCard").classList.remove("hidden");$("password").value="";message("loginMsg","تم تسجيل الخروج.","success");});
+function startSync(){if(channel)db.removeChannel(channel);channel=db.channel("employees-live-v3").on("postgres_changes",{event:"*",schema:"public",table:"employees"},()=>loadEmployees()).subscribe();if(window.syncTimer)clearInterval(window.syncTimer);window.syncTimer=setInterval(()=>{if(document.visibilityState==="visible"&&currentProfile)loadEmployees();},20000);}
+db.auth.getSession().then(async({data})=>{if(data.session){try{const p=await loadProfile(data.session.user);showApp(p);await loadOrg();await loadEmployees();startSync();}catch(e){await db.auth.signOut();message("loginMsg",e.message,"error");}}});
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").hidden=false;});$("installBtn").addEventListener("click",async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").hidden=true;});if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 </body>
 </html>
